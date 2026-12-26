@@ -1,54 +1,45 @@
-<div align="center">
+# Gabriel Chiazor Unomah
 
-# Gabriel Chiazor Unomah (`@TheABZ`)
-### Physics Graduate • STEM Educator • Scientific Software & Web Builder
-**Founder & CEO — THEABZBRAND**
+**BSc Physics · University of Lagos · Lagos, Nigeria**
 
-*Bridging the gap between abstract equations, computational models, and physical intuition.*
+During my undergraduate fieldwork in [Eruwa, Oyo State](https://github.com/TheABZ/geophysical-eruwa-suite), I used electrical resistivity imaging and vertical electrical sounding to assess groundwater potential. Different layer models can fit the same sounding, so **how much can a good fit tell us about what’s underground?**
 
-[![GitHub](https://img.shields.io/badge/GitHub-TheABZ-181717?style=for-the-badge&logo=github)](https://github.com/TheABZ)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Gabriel_Unomah-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/gabriel-unomah-56730023a/)
-[![Substack](https://img.shields.io/badge/Substack-Essays_&_Reflections-FF6719?style=for-the-badge&logo=substack)](https://substack.com/@gabrielunomah)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-+234_813_101_0817-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/2348131010817)
+I use Python, NumPy and SciPy to test forecasts on unseen trajectories, compare numerical solutions with exact ones and investigate discrepancies in published models.
 
-</div>
+## Selected research projects
 
----
+### [Dynamical Systems and Koopman Lab](https://github.com/TheABZ/dynamical-systems-and-koopman-lab)
 
-### About Me
-I am a **Physics graduate from the University of Lagos (UNILAG)** focused on mathematical methods, electrodynamics, classical mechanics, and computational modeling. My academic and research work revolves around turning complex physical systems into clear, testable models—from conducting subsurface geophysical surveys (using **2D electrical resistivity imaging** and **vertical electrical sounding**) to studying **signal processing** and **nonlinear vibration absorbers**.
+For the Van der Pol oscillator, I compared dynamic mode decomposition (DMD) with extended DMD (EDMD) using cubic features. Each of 32 splits used four training trajectories and eight unseen starts. Free-running cubic EDMD had lower error on **32 of 32 splits at step 1**, **1 of 32 at step 50** and **24 of 32 at step 100**.
 
-Alongside research and software development, I have spent **5+ years as a Mathematics and Physics educator** (including roles at **WALTERSAM TUTORIALS**, **IBMATHS TUTORIALS**, and university outreach programs), mentoring **300+ secondary and undergraduate students** in calculus, linear algebra, mechanics, and introductory physics.
+![Van der Pol forecast errors over 100 steps. Free cubic EDMD loses its early lead over DMD and later recovers. Re-lifting gives the lowest median error at step 50.](https://raw.githubusercontent.com/TheABZ/dynamical-systems-and-koopman-lab/main/reference/robustness.png)
 
----
+In a free forecast, the predicted value of x³ can drift away from the cube of the predicted position x. Recomputing the polynomial features from each predicted state reduced the median step-50 root mean square error from **0.895 to 0.070** with the same fitted matrix and no new measurements.
 
-### Live Web Applications (`THEABZBRAND` Ecosystem)
+[Forecast notebook](https://github.com/TheABZ/dynamical-systems-and-koopman-lab/blob/main/notebooks/05_forecast_drift.ipynb) · [3,200 forecast comparisons](https://github.com/TheABZ/dynamical-systems-and-koopman-lab/blob/main/reference/splits.csv) · [Study design](https://github.com/TheABZ/dynamical-systems-and-koopman-lab/blob/main/docs/methods.md#paired-forecast-study) · [Run the lab](https://github.com/TheABZ/dynamical-systems-and-koopman-lab#run-locally)
 
-| Application | Description | Live Demo & Repo |
-| :--- | :--- | :--- |
-| **⚛️ Physics Concept Router 2.0** | **The Complete Physics Learning & Examination Companion.** Features 61+ core physics concepts, 184+ side-by-side physical sub-cases, a 1,100+ question **CBT Exam Simulator**, a step-by-step **Physics Equation Solver**, spaced-repetition revision, an offline **Student Dashboard**, Data-Saver mode, and the **100L–400L UNILAG Course Vault**. | [**Launch App**](https://theabz.github.io/physics-concept-router/) • [Source](https://github.com/TheABZ/physics-concept-router) |
-| **🌧️ Rainy Window Radio** | **Ambient Focus & Soundscape Studio.** Procedural Web Audio rain, thunder, vinyl crackle, and lo-fi acoustic synthesizer engineered for deep study, coding, and late-night reading—zero external audio streams required. | [**Launch App**](https://theabz.github.io/rainy-window-radio/) • [Source](https://github.com/TheABZ/rainy-window-radio) |
-| **⛈️ Dramatic Weather Roaster** | **Theatrical Live Weather Companion.** Real-time meteorological forecasting paired with witty, dramatic commentary, thermal comfort breakdowns, and responsive visual themes. | [**Launch App**](https://theabz.github.io/dramatic-weather-roaster/) • [Source](https://github.com/TheABZ/dramatic-weather-roaster) |
-| **⚖️ Internet Argument Referee** | **Structured Logical Fallacy & Debate Analyzer.** Breaks down heated online arguments into core claims, hidden assumptions, cognitive biases, and steelmanned counterarguments. | [**Launch App**](https://theabz.github.io/internet-argument-referee/) • [Source](https://github.com/TheABZ/internet-argument-referee) |
+### [Computational Fluid Dynamics Lab](https://github.com/TheABZ/computational-fluid-dynamics-lab)
 
----
+I started with heat diffusion along a rod and across a square plate, two cases with exact solutions. With the time step proportional to the square of the grid spacing, halving the spacing cut the error roughly fourfold in both cases. On the plate, going from 64 to 128 intervals per axis took **4,096 time steps instead of 1,024**.
 
-### Scientific Computing & Research Repositories
-* **Subsurface Geophysical Modeling & Inversion:** Python pipelines for 1D Vertical Electrical Sounding (VES) curve matching, layered-earth forward modeling, and 2D Electrical Resistivity Imaging (ERI) interpretation.
-* **Nonlinear Dynamical Systems & Vibration Absorbers:** Numerical integration (`SciPy` / `NumPy`), phase-plane analysis, and frequency-energy plot simulations for electro-magnetomechanical nonlinear energy sinks (NES).
-* **Computational Physics & Signal Processing Utilities:** Open-source numerical solvers for ODEs/PDEs, Fourier spectral analysis, root-finding, and data visualization.
+These benchmarks isolate diffusion. I’d like to vary the time step on a fixed grid next, then extend the lab to fluid flow.
 
----
+[Convergence and stability plots](https://github.com/TheABZ/computational-fluid-dynamics-lab/blob/main/reference/analysis.png) · [Error data](https://github.com/TheABZ/computational-fluid-dynamics-lab/blob/main/reference/convergence.csv) · [Solver tests](https://github.com/TheABZ/computational-fluid-dynamics-lab/blob/main/tests/test_diffusion.py) · [Run the lab](https://github.com/TheABZ/computational-fluid-dynamics-lab#run-the-lab)
 
-### Core Stack & Engineering Philosophy
-* **Scientific & Numerical Computing:** `Python`, `NumPy`, `SciPy`, `Matplotlib`, `Pandas`, `LaTeX`
-* **Web & Offline-First PWAs:** `JavaScript (ES6+)`, `HTML5`, `CSS3`, `Web Audio API`, `Service Workers (Offline-First Caching)`
-* **Design Principle:** Zero bloat, zero paywalls, offline resilience, and first-principles clarity.
+### [GeoSeis AI](https://github.com/TheABZ/geoseis-ai)
 
----
+I built a browser workbench for fitting layered Earth models to measured or synthetic sounding data. It also plots seismic ray paths and exports figures and residuals.
 
-### Connect & Collaborate
-* **Explore Repositories:** [github.com/TheABZ](https://github.com/TheABZ)
-* **Read Essays & Reflections:** [substack.com/@gabrielunomah](https://substack.com/@gabrielunomah)
-* **Professional Network:** [linkedin.com/in/gabriel-unomah-56730023a](https://www.linkedin.com/in/gabriel-unomah-56730023a/)
-* **Academic & Course Material Contributions:** [+234 813 101 0817 (WhatsApp)](https://wa.me/2348131010817)
+**[Try the inversion](https://theabz.github.io/geoseis-ai/)** on the default synthetic aquifer. Select **Run auto-inversion**, then **Reveal True Model**. The fitted middle layer is about **17.7 m** thick. The [model that generated the noisy data](https://github.com/TheABZ/geoseis-ai/blob/main/docs/js/ves/presets.mjs) used **19 m**.
+
+[Workbench guide](https://github.com/TheABZ/geoseis-ai#interactive-browser-workbench) · [Inversion code](https://github.com/TheABZ/geoseis-ai/blob/main/docs/js/ves/inversion.mjs) · [Synthetic acoustic benchmark](https://github.com/TheABZ/geoseis-ai/blob/main/examples/benchmark.png) · [Benchmark metrics](https://github.com/TheABZ/geoseis-ai/blob/main/examples/metrics.json)
+
+### [Nonlinear vibration absorber](https://github.com/TheABZ/electro-magnetomechanical-nes)
+
+In a replication study of [Cadiou et al. (2022)](https://doi.org/10.1016/j.jsv.2021.116508), I calculated a locked resonance of **5.945 Hz** from the published parameters. The plotted peak is near **4.85 Hz**. I kept the [original frequency sweeps](https://github.com/TheABZ/electro-magnetomechanical-nes/blob/main/results/RESULTS.md) separate from a [stiffness calibration](https://github.com/TheABZ/electro-magnetomechanical-nes/blob/main/CALIBRATION.md). The discrepancy remains open.
+
+## Teaching
+
+I've taught mathematics and physics to 300+ secondary school and university students. Through THEABZBRAND, I built [Physics Concept Router](https://theabz.github.io/physics-concept-router/) to help students compare related problems, check assumptions and see when an equation applies. [Explore the source](https://github.com/TheABZ/physics-concept-router).
+
+[LinkedIn](https://www.linkedin.com/in/gabriel-unomah-56730023a/) · [Essays on Substack](https://substack.com/@gabrielunomah) · [Teaching enquiries](https://wa.me/2348131010817) · [All repositories](https://github.com/TheABZ?tab=repositories)
